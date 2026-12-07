@@ -1,6 +1,6 @@
 # BillEase — Offline-First Billing & Shop Management App
 
-**Live Application:** [https://onrender.com](https://onrender.com)  
+**Live Application:** : https://billease-3k7f.onrender.com  
 
 ---
 
