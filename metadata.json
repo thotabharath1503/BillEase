@@ -1,0 +1,6 @@
+{
+  "name": "BillEase",
+  "description": "Simple billing and shop management for everyday Indian Kirana and grocery stores.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
