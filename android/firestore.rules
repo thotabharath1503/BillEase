@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isShopOwner(shopId) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/shops/$(shopId)).data.ownerId == request.auth.uid;
+    }
+
+    match /shops/{shopId} {
+      allow read, update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+
+      match /products/{productId} {
+        allow read, write: if isShopOwner(shopId);
+      }
+      match /customers/{customerId} {
+        allow read, write: if isShopOwner(shopId);
+      }
+      match /bills/{billId} {
+        allow read, write: if isShopOwner(shopId);
+      }
+      match /payments/{paymentId} {
+        allow read, write: if isShopOwner(shopId);
+      }
+      match /stockMovements/{movementId} {
+        allow read, write: if isShopOwner(shopId);
+      }
+      match /settings/{docId} {
+        allow read, write: if isShopOwner(shopId);
+      }
+    }
+  }
+}
